@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Sweet Corner 🌸✨ Data Diri Imut</title>
+    <!-- Google Fonts untuk font yang super bulat dan imut -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@300..700&family=Quicksand:wght@500;700&display=swap" rel="stylesheet">
+    <!-- FontAwesome untuk ikon-ikon cantik -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        /* Menggunakan font Fredoka yang super ramah dan membulat */
+        body {
+            font-family: 'Fredoka', 'Quicksand', sans-serif;
+            background-color: #FFF0F5; /* Lavender blush pink super lembut */
+            color: #6D5959; /* Warna cokelat stroberi lembut untuk teks (tidak kaku seperti hitam) */
+        }
+
+        /* Dekorasi background gelembung & hati melayang perlahan */
+        .bg-pattern {
+            background-image: radial-gradient(#FFC6FF 1.5px, transparent 1.5px), radial-gradient(#FFD1DC 1.5px, #FFF0F5 1.5px);
+            background-size: 40px 40px;
+            background-position: 0 0, 20px 20px;
+        }
+
+        /* Animasi melayang lembut (floating) untuk elemen polaroid dan ornamen */
+        @keyframes float {
+            0% { transform: translateY(0px) rotate(2deg); }
+            50% { transform: translateY(-10px) rotate(-1deg); }
+            100% { transform: translateY(0px) rotate(2deg); }
+        }
+
+        .floating-polaroid {
+            animation: float 6s ease-in-out infinite;
+        }
+
+        /* Gaya custom untuk efek partikel hati saat tombol diklik */
+        .heart-particle {
+            position: absolute;
+            pointer-events: none;
+            animation: burst 1s ease-out forwards;
+        }
+
+        @keyframes burst {
+            0% {
+                transform: translate(-50%, -50%) scale(1);
+                opacity: 1;
+            }
+            100% {
+                transform: translate(var(--x), var(--y)) scale(0) rotate(var(--r));
+                opacity: 0;
+            }
+        }
+
+        /* Scrollbar mini pink pastel */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #FFF0F5;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #FFB7B2;
+            border-radius: 10px;
+        }
+    </style>
+</head>
+<body class="bg-pattern min-height-screen py-10 px-4 relative overflow-x-hidden">
+
+    <!-- HEADER / HERO ZONE -->
+    <header class="text-center mb-10 relative">
+        <!-- Hiasan Cinta Melayang di Header -->
+        <span class="absolute top-0 left-10 md:left-40 text-4xl animate-bounce duration-1000">🌸</span>
+        <span class="absolute top-5 right-10 md:right-40 text-4xl animate-bounce duration-700">💖</span>
+        
+        <h1 class="text-4xl md:text-5xl font-bold text-pink-500 tracking-wide drop-shadow-sm">
+            Selamat Datang di Sweet Space-ku! ✨
+        </h1>
+        <p class="text-lg text-pink-400 mt-2 font-medium">✨ "Hallo Semuanyaaaa selamat datang!" ✨</p>
+    </header>
+
+    <!-- MAIN GRID CONTAINER -->
+    <main class="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-8 items-start relative z-10">
+        
+        <!-- KOLOM KIRI (1/3): Profil Utama & Love Meter (Mencakup 4 Kolom) -->
+        <div class="lg:col-span-4 space-y-6">
+            
+            <!-- KARTU POLAROID PROFIL UTAMA -->
+            <div class="bg-white p-6 rounded-3xl shadow-xl shadow-pink-100 border-4 border-pink-200 text-center floating-polaroid relative">
+                <!-- Ornamen pin imut -->
+                <div class="absolute -top-4 left-1/2 -translate-x-1/2 text-3xl drop-shadow-md">📌</div>
+                
+                <!-- Foto Profil Polaroid -->
+                <div class="bg-pink-50 p-3 rounded-2xl border-2 border-pink-100 mb-4 inline-block shadow-inner">
+                    <!-- 1. FOTO PROFIL UTAMA -->
+                    <img src="DSC_1618.jpg" 
+                         alt="Foto Profil Imut" 
+                         class="w-48 h-48 rounded-xl object-cover border-4 border-white shadow-md mx-auto">
+                </div>
+
+                <!-- Detail Bio Utama -->
+                <h2 class="text-2xl font-bold text-pink-500">Wulan Sukmawati</h2>
+                <p class="text-sm text-pink-400 font-semibold mb-3">@sulanw_my_girl</p>
+                
+                <!-- Tag Jurusan & Status -->
+                <div class="flex justify-center gap-2 mb-4">
+                    <span class="bg-pink-100 text-pink-600 px-3 py-1 rounded-full text-xs font-bold shadow-sm">💻 Teknik Industri S1</span>
+                    <span class="bg-purple-100 text-purple-600 px-3 py-1 rounded-full text-xs font-bold shadow-sm">🌸 Semester 8</span>
+                </div>
+
+                <p class="text-gray-600 text-sm italic border-t border-pink-50 pt-3 leading-relaxed">
+                    "Suka banget main roblox, makan gacoan, dan tentu saja... selalu ngerjain skripsi walaupun hampir gila"
+                </p>
+            </div>
+
+            <!-- FITUR INTERAKTIF: LOVE & HAPPINESS METER -->
+            <div class="bg-white p-6 rounded-3xl shadow-xl shadow-pink-100 border-4 border-pink-200 relative">
+                <h3 class="text-xl font-bold text-pink-500 mb-3 text-center flex items-center justify-center gap-2">
+                    💝 Love Meter Untukku
+                </h3>
+                <p class="text-xs text-gray-500 text-center mb-4">Klik tombol di bawah untuk kirim cinta dan lihat meternya naik!</p>
+                
+                <!-- Progress Bar Love -->
+                <div class="w-full bg-pink-100 rounded-full h-6 mb-4 relative overflow-hidden shadow-inner">
+                    <div id="loveBar" class="bg-gradient-to-r from-pink-400 to-rose-400 h-full rounded-full transition-all duration-300 flex items-center justify-end pr-3" style="width: 40%">
+                        <span class="text-xs text-white font-bold"><i class="fa-solid fa-heart animate-pulse"></i></span>
+                    </div>
+                </div>
+
+                <!-- Tombol Kirim Cinta dengan Efek Letusan Hati -->
+                <div class="text-center relative">
+                    <button id="loveBtn" onclick="sendLove(event)" class="bg-gradient-to-r from-pink-400 to-rose-400 hover:from-pink-500 hover:to-rose-500 text-white font-bold py-3 px-6 rounded-2xl shadow-lg transition transform hover:scale-105 active:scale-95 text-sm flex items-center gap-2 mx-auto">
+                        <i class="fa-solid fa-heart text-lg animate-pulse"></i> Kirim Cinta (+1)
+                    </button>
+                    <p class="text-xs text-pink-400 font-bold mt-2">Diterima: <span id="loveCount">40</span> Cinta 💖</p>
+                </div>
+            </div>
+
+            <!-- HUBUNGI SAYA / SOSIAL MEDIA IMUT -->
+            <div class="bg-white p-6 rounded-3xl shadow-xl shadow-pink-100 border-4 border-pink-200">
+                <h3 class="text-lg font-bold text-pink-500 mb-4 text-center">💌 Temukan Aku Di Sini</h3>
+                <div class="flex justify-center gap-4">
+                    
+                    <!-- 1. INSTAGRAM (Sudah Terhubung) -->
+                    <a href="https://www.instagram.com/sulanw?igsh=ajlzdGZicTd3ZGN5" target="_blank" class="bg-pink-50 hover:bg-pink-100 text-pink-500 w-14 h-14 rounded-2xl flex items-center justify-center shadow-sm transition transform hover:scale-110">
+                        <i class="fa-brands fa-instagram text-2xl"></i>
+                    </a>
+                    
+                    <!-- 2. TIKTOK (Sudah Terhubung) -->
+                    <a href="https://www.tiktok.com/@user.not.found47046?_r=1&_t=ZS-96qi2XGqp2D" target="_blank" class="bg-pink-50 hover:bg-pink-100 text-pink-500 w-14 h-14 rounded-2xl flex items-center justify-center shadow-sm transition transform hover:scale-110">
+                        <i class="fa-brands fa-tiktok text-2xl"></i>
+                    </a>
+
+                </div>
+            </div>
+
+        </div>
+
+        <!-- KOLOM KANAN (2/3): Detail Data Diri, Galeri, Guestbook (Mencakup 8 Kolom) -->
+        <div class="lg:col-span-8 space-y-8">
+            
+            <!-- DETAIL TENTANG SAYA & FUN FACTS -->
+            <div class="bg-white p-8 rounded-3xl shadow-xl shadow-pink-100 border-4 border-pink-200">
+                <h3 class="text-2xl font-bold text-pink-500 mb-4 flex items-center gap-2 border-b-2 border-pink-100 pb-2">
+                    🎀 Tentang Diriku
+                </h3>
+                <div class="space-y-4 text-gray-700 leading-relaxed">
+                    <p>
+                        Halo! Namaku <strong>Wulan Sukmawati</strong>. Saat ini aku sedang seru-serunya kuliah lebih tepatnya seru/gila ngerjain skripsi aku di jurusan teknik Industri. Aku suka banget ngobrol sama orang (khususnya my MBG gw) bdw ini di buat sama my MbG hehehe.
+                    </p>
+                    
+                    <!-- Grid Fun Facts -->
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mt-4">
+                        <div class="bg-pink-50/50 p-4 rounded-2xl border border-pink-100 flex items-start gap-3">
+                            <span class="text-2xl">🧸</span>
+                            <div>
+                                <h4 class="font-bold text-pink-500 text-sm">Hobi Santai</h4>
+                                <p class="text-xs text-gray-600 mt-1">Yaa main game terutama roblox, kadang kadang juga nyanyi berasa di konser.</p>
+                            </div>
+                        </div>
+                        <div class="bg-pink-50/50 p-4 rounded-2xl border border-pink-100 flex items-start gap-3">
+                            <span class="text-2xl">🎨</span>
+                            <div>
+                                <h4 class="font-bold text-pink-500 text-sm">Ketertarikan</h4>
+                                <p class="text-xs text-gray-600 mt-1">"maaf yang buat ini ga tau dia tertarik apa wkwkw".</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- GALERI FOTO POLAROID MINI -->
+            <div class="bg-white p-8 rounded-3xl shadow-xl shadow-pink-100 border-4 border-pink-200">
+                <h3 class="text-2xl font-bold text-pink-500 mb-6 flex items-center gap-2 border-b-2 border-pink-100 pb-2">
+                    📷 Galeri Aktivitas-ku
+                </h3>
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-6">
+                    <!-- 2. FOTO GALERI 1 (Coding) -->
+                    <div class="bg-pink-50 p-3 rounded-2xl shadow-sm border border-pink-100 text-center transform rotate-1 hover:rotate-0 transition duration-300">
+                        <img src="DSC_1665.jpg" alt="Coding" class="w-full h-32 object-cover rounded-lg mb-2">
+                        <span class="text-xs font-semibold text-pink-400">☕ Taman</span>
+                    </div>
+                    <!-- 3. FOTO GALERI 2 (Boba) -->
+                    <div class="bg-pink-50 p-3 rounded-2xl shadow-sm border border-pink-100 text-center transform -rotate-2 hover:rotate-0 transition duration-300">
+                        <img src="DSC_1666.jpg" alt="Boba" class="w-full h-32 object-cover rounded-lg mb-2">
+                        <span class="text-xs font-semibold text-pink-400">🧋 Fav foto</span>
+                    </div>
+                    <!-- 4. FOTO GALERI 3 (Setup) -->
+                    <div class="bg-pink-50 p-3 rounded-2xl shadow-sm border border-pink-100 text-center transform rotate-2 hover:rotate-0 transition duration-300">
+                        <img src="DSC_1704.jpg" alt="Setup" class="w-full h-32 object-cover rounded-lg mb-2">
+                        <span class="text-xs font-semibold text-pink-400">✨ Flower</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- FITUR GUESTBOOK / PAPAN PESAN CINTA (INTERAKTIF TANPA DATABASE) -->
+            <div class="bg-white p-8 rounded-3xl shadow-xl shadow-pink-100 border-4 border-pink-200">
+                <h3 class="text-2xl font-bold text-pink-500 mb-3 flex items-center gap-2 border-b-2 border-pink-100 pb-2">
+                    💬 Papan Pesan Cinta (Guestbook)
+                </h3>
+                <p class="text-xs text-gray-500 mb-6">Tinggalkan pesan manis, motivasi, atau sapaan hangat untuk menghias hariku!</p>
+                
+                <!-- Input Form -->
+                <form onsubmit="addMessage(event)" class="space-y-4 mb-6">
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <div>
+                            <label class="block text-xs font-bold text-pink-400 mb-1">Nama Kamu 💫</label>
+                            <input type="text" id="guestName" required placeholder="Contoh: Dosen Kece / Kakak Kelasku" 
+                                   class="w-full bg-pink-50/50 border-2 border-pink-100 focus:border-pink-300 p-3 rounded-2xl text-sm focus:outline-none focus:ring-0 transition">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold text-pink-400 mb-1">Stiker Perasaan 🥰</label>
+                            <select id="guestEmoji" class="w-full bg-pink-50/50 border-2 border-pink-100 focus:border-pink-300 p-3 rounded-2xl text-sm focus:outline-none focus:ring-0 transition">
+                                <option value="💖 Semangat!">💖 Semangat!</option>
+                                <option value="🌸 Keren Banget!">🌸 Keren Banget!</option>
+                                <option value="🧸 Imut Sekali!">🧸 Imut Sekali!</option>
+                                <option value="🍰 Semoga Beruntung!">🍰 Semoga Beruntung!</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-pink-400 mb-1">Isi Pesan 💌</label>
+                        <textarea id="guestMsg" required rows="3" placeholder="Tuliskan pesan manismu di sini..." 
+                                  class="w-full bg-pink-50/50 border-2 border-pink-100 focus:border-pink-300 p-3 rounded-2xl text-sm focus:outline-none focus:ring-0 transition"></textarea>
+                    </div>
+                    <button type="submit" class="w-full bg-pink-400 hover:bg-pink-500 text-white font-bold py-3 rounded-2xl shadow-md transition transform hover:scale-[1.02] active:scale-95 text-sm flex items-center justify-center gap-2">
+                        ✨ Tempel Pesan Cinta ✨
+                    </button>
+                </form>
+
+                <!-- Daftar Pesan (Disuntikkan via JS) -->
+                <div id="messageBoard" class="grid grid-cols-1 sm:grid-cols-2 gap-4 max-h-[300px] overflow-y-auto p-2">
+                    <!-- Pesan Bawaan/Default -->
+                    <div class="bg-pink-50 p-4 rounded-2xl border-2 border-dashed border-pink-200 shadow-sm relative">
+                        <p class="text-xs text-pink-500 font-bold mb-1">👑 Favorite person <span class="float-right text-xs bg-pink-100 px-2 py-0.5 rounded-full text-pink-600">💖 Semangat!</span></p>
+                        <p class="text-sm text-gray-600 mt-1 italic">"Sehat sehat ya ul, proud of you, makasih udah buat aku tenang setiap hari, makasih udah jadi rumah ke dua aku lov u."</p>
+                    </div>
+                    <div class="bg-purple-50 p-4 rounded-2xl border-2 border-dashed border-purple-200 shadow-sm relative">
+                        <p class="text-xs text-purple-500 font-bold mb-1">🧸 Family <span class="float-right text-xs bg-purple-100 px-2 py-0.5 rounded-full text-purple-600">🧸 Jangan nyerah</span></p>
+                        <p class="text-sm text-gray-600 mt-1 italic">"Capeknya ngerjain tugas dan revisi hari ini bakal sebanding kok sama suksesnya kamu di masa depan. Tetap konsisten dan semangat kuliahnya, perjuanganmu gak akan pernah sia-sia!"</p>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+    </main>
+
+    <!-- FOOTER IMUT -->
+    <footer class="text-center mt-12 text-sm text-pink-400 font-medium">
+        <p>Dibuat dengan penuh 💖 oleh fav person ul - Biar Semangat</p>
+    </footer>
+
+    <!-- LOGIKA JAVASCRIPT UNTUK EFEK DAN INTERAKSI -->
+    <script>
+        // --- 1. Fitur Love Meter & Letusan Hati (Love Burst) ---
+        let count = 40;
+        
+        function sendLove(event) {
+            count++;
+            document.getElementById('loveCount').innerText = count;
+            
+            // Hitung persentase progress bar (maksimal 100%)
+            let newPercent = Math.min(100, 40 + (count - 40) * 1.5);
+            document.getElementById('loveBar').style.width = newPercent + '%';
+
+            // Efek meletuskan hati di sekitar posisi kursor yang diklik
+            createHeartExplosion(event.clientX, event.clientY);
+        }
+
+        function createHeartExplosion(x, y) {
+            const numHearts = 12;
+            const emojis = ['💖', '💝', '🌸', '✨', '💕', '💘'];
+
+            for (let i = 0; i < numHearts; i++) {
+                const heart = document.createElement('span');
+                heart.classList.add('heart-particle');
+                
+                // Ambil emoji acak
+                heart.innerText = emojis[Math.floor(Math.random() * emojis.length)];
+                heart.style.fontSize = Math.random() * (28 - 14) + 14 + 'px';
+                
+                // Atur posisi awal pada kursor
+                heart.style.left = x + window.scrollX + 'px';
+                heart.style.top = y + window.scrollY + 'px';
+                
+                // Tentukan arah hamburan acak untuk animasi CSS
+                const angle = Math.random() * Math.PI * 2;
+                const distance = Math.random() * 120 + 50;
+                const destX = Math.cos(angle) * distance + 'px';
+                const destY = Math.sin(angle) * distance + 'px';
+                const rotation = Math.random() * 360 + 'deg';
+                
+                heart.style.setProperty('--x', destX);
+                heart.style.setProperty('--y', destY);
+                heart.style.setProperty('--r', rotation);
+                
+                document.body.appendChild(heart);
+                
+                // Bersihkan elemen dari DOM setelah animasi selesai
+                setTimeout(() => {
+                    heart.remove();
+                }, 1000);
+            }
+        }
+
+        // --- 2. Fitur Guestbook (Menambah Pesan secara Dinamis) ---
+        function addMessage(event) {
+            event.preventDefault();
+
+            const name = document.getElementById('guestName').value;
+            const emoji = document.getElementById('guestEmoji').value;
+            const message = document.getElementById('guestMsg').value;
+
+            const board = document.getElementById('messageBoard');
+
+            // Skema warna acak (pink pastel atau ungu pastel)
+            const isPink = Math.random() > 0.5;
+            const cardBg = isPink ? 'bg-pink-50' : 'bg-purple-50';
+            const borderCol = isPink ? 'border-pink-200' : 'border-purple-200';
+            const badgeCol = isPink ? 'bg-pink-100 text-pink-600' : 'bg-purple-100 text-purple-600';
+            const badgeTextCol = isPink ? 'text-pink-500' : 'text-purple-500';
+
+            // HTML template pesan baru
+            const newMessageHTML = `
+                <div class="${cardBg} p-4 rounded-2xl border-2 border-dashed ${borderCol} shadow-sm relative animate-pulse">
+                    <p class="text-xs ${badgeTextCol} font-bold mb-1">${escapeHTML(name)} <span class="float-right text-xs ${badgeCol} px-2 py-0.5 rounded-full">${emoji}</span></p>
+                    <p class="text-sm text-gray-600 mt-1 italic">"${escapeHTML(message)}"</p>
+                </div>
+            `;
+
+            // Tambahkan di atas pesan-pesan sebelumnya
+            board.insertAdjacentHTML('afterbegin', newMessageHTML);
+
+            // Reset Input Form
+            document.getElementById('guestName').value = '';
+            document.getElementById('guestMsg').value = '';
+            
+            // Efek partikel hati di tombol submit saat sukses
+            const btnRect = event.target.getBoundingClientRect();
+            createHeartExplosion(btnRect.left + btnRect.width/2, btnRect.top + btnRect.height/2);
+        }
+
+        // Fungsi pembantu untuk mencegah celah keamanan XSS saat menyuntik teks buatan pengguna
+        function escapeHTML(str) {
+            return str.replace(/[&<>'"]/g, 
+                tag => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', "'": '&#39;', '"': '&quot;' }[tag] || tag)
+            );
+        }
+    </script>
+</body>
+</html>
